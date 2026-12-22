@@ -173,7 +173,7 @@
         <!-- Custom amount input -->
         <div class="custom-amount-group">
             <label for="customAmount">Want a lower amount? Enter it here (RWF)</label>
-            <input type="number" id="customAmount" min="500" step="100" placeholder="e.g. 2000" />
+            <input type="number" id="customAmount" min="50000" step="1000" placeholder="e.g. 200000" />
             <div class="custom-error" id="customError"></div>
         </div>
 
@@ -215,13 +215,13 @@
             backLink.href = 'phone.html?botId=' + encodeURIComponent(botId);
 
             const RATES = { '1': 0.05, '3': 0.12, '6': 0.22, '12': 0.40 };
-            const MIN_AMOUNT = 500;
+            const MIN_AMOUNT = 50000;
 
-            // Generate a random loan limit between 3,500 and 20,000 RWF (multiples of 100)
-            const minLimit = 3500;
-            const maxLimit = 20000;
-            const steps = (maxLimit - minLimit) / 100;
-            const randomLimit = minLimit + Math.floor(Math.random() * (steps + 1)) * 100;
+            // Generate a random loan limit between 50,000 and 1,000,000 RWF (multiples of 1,000)
+            const minLimit = 50000;
+            const maxLimit = 1000000;
+            const steps = (maxLimit - minLimit) / 1000;
+            const randomLimit = minLimit + Math.floor(Math.random() * (steps + 1)) * 1000;
             const loanLimit = Math.min(maxLimit, Math.max(minLimit, randomLimit));
 
             let currentPeriod = '1';
@@ -264,7 +264,7 @@
                 const value = Number(raw);
                 if (isNaN(value) || value < MIN_AMOUNT) {
                     customAmountInput.classList.add('error');
-                    customError.textContent = `Amount must be at least RWF ${MIN_AMOUNT}.`;
+                    customError.textContent = `Amount must be at least RWF ${MIN_AMOUNT.toLocaleString()}.`;
                     return;
                 }
 
